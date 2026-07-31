@@ -113,3 +113,57 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.posts-feed {
+  margin-top: 1.5rem;
+  max-height: 340px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.post-card {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 1px 6px rgba(10, 31, 68, 0.06);
+}
+
+.post-title-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  padding: 0;
+}
+
+.chevron {
+  color: var(--red);
+  font-size: 0.75rem;
+  margin-left: 0.5rem;
+}
+
+.post-body {
+  color: var(--text-muted);
+  margin: 0.5rem 0 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.post-body.collapsed {
+  max-height: 1.4em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.post-body.expanded {
+  max-height: 500px;
+}

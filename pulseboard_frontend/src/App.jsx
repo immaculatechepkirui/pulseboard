@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import "./App.css";
+import PostsFeed from "./PostsFeed";
 
 const API_BASE = "http://localhost:5000/api";
 
@@ -49,9 +50,8 @@ function App() {
             {users.map((user) => (
               <button
                 key={user.id}
-                className={`user-list-item ${
-                  selectedUser?.id === user.id ? "active" : ""
-                }`}
+                className={`user-list-item ${selectedUser?.id === user.id ? "active" : ""
+                  }`}
                 onClick={() => setSelectedUser(user)}
               >
                 {user.name}
@@ -61,14 +61,18 @@ function App() {
 
           <main className="user-detail">
             {selectedUser ? (
-              <div className="user-card">
-                <h2>{selectedUser.name}</h2>
-                <p>{selectedUser.email}</p>
-                <p>{selectedUser.company.name}</p>
-                <p>
-                  {selectedUser.address.street}, {selectedUser.address.city}
-                </p>
-              </div>
+              <>
+                <div className="user-card">
+                  <h2>{selectedUser.name}</h2>
+                  <p>{selectedUser.email}</p>
+                  <p>{selectedUser.company.name}</p>
+                  <p>
+                    {selectedUser.address.street}, {selectedUser.address.city}
+                  </p>
+                </div>
+
+                <PostsFeed userId={selectedUser.id} refreshKey={0} />
+              </>
             ) : (
               <p className="status-message">
                 Select a user from the list to see their profile.
