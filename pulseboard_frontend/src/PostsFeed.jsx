@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { PostsFeedSkeleton } from "./Skeleton";
 
 const API_BASE = "http://localhost:5000/api";
 
@@ -30,7 +31,7 @@ function PostsFeed({ userId, refreshKey }) {
     setExpandedId(expandedId === postId ? null : postId);
   };
 
-  if (loading) return <p className="status-message">Loading posts…</p>;
+if (loading) return <PostsFeedSkeleton />;
 
   if (error) {
     return (

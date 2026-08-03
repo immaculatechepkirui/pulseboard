@@ -3,6 +3,7 @@ import axios from "axios";
 import "./App.css";
 import PostsFeed from "./PostsFeed";
 import NewPostForm from "./NewPostForm";
+import { UserListSkeleton } from "./Skeleton";
 
 const API_BASE = "http://localhost:5000/api";
 
@@ -41,7 +42,7 @@ function App() {
         <p>User activity, at a glance.</p>
       </header>
 
-      {loading && <p className="status-message">Loading users…</p>}
+      {loading && <UserListSkeleton />}
 
       {error && (
         <div className="status-message error">
@@ -52,7 +53,7 @@ function App() {
 
       {!loading && !error && (
         <div className="layout">
-          <aside className="user-list">
+          <aside className="user-list" aria-label="User list" role="list">
             {users.map((user) => (
               <button
                 key={user.id}
@@ -78,7 +79,7 @@ function App() {
                 </div>
 
                 <PostsFeed userId={selectedUser.id} refreshKey={0} />
-                <NewPostForm userId={selectedUser.id} onPostCreated={() => {}} />
+                <NewPostForm userId={selectedUser.id} onPostCreated={() => { }} />
               </>
             ) : (
               <p className="status-message">
