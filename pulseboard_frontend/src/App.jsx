@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import "./App.css";
 import PostsFeed from "./PostsFeed";
+import NewPostForm from "./NewPostForm";
 
 const API_BASE = "http://localhost:5000/api";
 
@@ -10,6 +11,7 @@ function App() {
   const [selectedUser, setSelectedUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     fetchUsers();
@@ -26,6 +28,10 @@ function App() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handlePostCreated = () => {
+    setRefreshKey((prevKey) => prevKey + 1);
   };
 
   return (
@@ -72,6 +78,7 @@ function App() {
                 </div>
 
                 <PostsFeed userId={selectedUser.id} refreshKey={0} />
+                <NewPostForm userId={selectedUser.id} onPostCreated={() => {}} />
               </>
             ) : (
               <p className="status-message">
